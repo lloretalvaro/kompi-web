@@ -10,7 +10,7 @@ test('renders every section without errors, broken assets or horizontal scroll',
   page.on('response', (response) => response.status() >= 400 && problems.push(`${response.status()} ${response.url()}`));
 
   await page.goto('/');
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Say it. Your Mac does it.');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Work with Kompi. Watch it happen.');
   for (const name of ['No commands to memorize.', 'One shortcut. Then just talk.', 'It doesn’t wait on a server to hear you.',
     'Quick, never reckless.', 'Works in the apps you already use.', 'Fair questions.', 'Your Mac is listening. Almost.']) {
     await expect(page.getByRole('heading', { name })).toBeVisible();
