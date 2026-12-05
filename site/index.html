@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kompi · Talk to your Mac and it does it</title>
+  <meta name="description" content="Kompi is a macOS app you control by voice. Press ⌃⌥O, say what you want in English or Spanish, and watch it click, type and scroll for you. Fast, on-device first, and it stops the moment you say stop.">
+  <meta name="theme-color" content="#05070a">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Kompi · Say it. Your Mac does it.">
+  <meta property="og:description" content="Talk to your Mac and watch it work. On-device first, stops when you say stop. Early access for macOS.">
+  <meta property="og:image" content="assets/og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="preload" href="fonts/archivo-latin-wdth-italic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/jetbrains-mono-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles/tokens.css">
+  <link rel="stylesheet" href="styles/site.css">
+  <script>document.documentElement.classList.add('js')</script>
+  <script src="scripts/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="nav">
+    <div class="nav__inner">
+      <a class="brand" href="#top">
+        <img class="brand__mark" src="assets/kompi-mark-128.webp" width="40" height="40" alt="">
+        <span class="brand__word" aria-hidden="true">ompi</span>
+        <span class="visually-hidden">Kompi</span>
+      </a>
+      <nav class="nav__links" aria-label="Main">
+        <a href="#how">How it works</a>
+        <a href="#privacy">Privacy</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <a class="button button--small" href="#waitlist" data-focus-email>Get early access</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="hero__inner">
+        <div class="hero__copy">
+          <p class="status-line hero__kicker">› early access · macos<span class="caret" aria-hidden="true"></span></p>
+          <h1 id="hero-title" class="display"><span>Say it.</span> <span>Your Mac</span> <span>does it.</span></h1>
+          <p class="hero__sub">Press <kbd>⌃⌥O</kbd>, say what you want in English or Spanish, and Kompi clicks, types and scrolls for you, right where you can see it.</p>
+
+          <form class="waitlist" id="waitlist" action="/api/waitlist" method="post" data-waitlist>
+            <label class="visually-hidden" for="email-hero">Email address</label>
+            <input id="email-hero" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+            <input type="hidden" name="source" value="hero">
+            <button class="button" type="submit">Get early access</button>
+            <p class="waitlist__status" role="status" aria-live="polite"></p>
+          </form>
+          <p class="hero__fine">macOS 14+ · Apple silicon recommended · no account needed</p>
+          <a class="text-link" href="#demo" data-replay>Watch it work <span aria-hidden="true">↓</span></a>
+        </div>
+
+        <figure class="demo" id="demo" tabindex="-1">
+          <div class="demo__stage">
+            <div class="aurora" aria-hidden="true">
+              <span class="aurora__band aurora__band--one"></span>
+              <span class="aurora__band aurora__band--two"></span>
+              <span class="aurora__band aurora__band--three"></span>
+            </div>
+            <div class="screen" role="img" aria-label="Animated demo of a Mac desktop. Someone says “abre firefox y pon youtube”. Kompi’s status line reads “opening youtube in firefox”, its glowing cursor clicks Firefox in the dock, types youtube.com into the address bar, and reports “done, 2.3 seconds”. Then they say “scroll down slowly”, the page scrolls, they say “stop”, and it stops at once.">
+              <div class="screen__menubar">
+                <span class="screen__dot"></span>
+                <span class="screen__menu" data-app-name>Firefox</span>
+                <span class="screen__menu screen__menu--dim">File</span>
+                <span class="screen__menu screen__menu--dim">Edit</span>
+                <span class="screen__menu screen__menu--dim">View</span>
+                <span class="screen__clock">23:47</span>
+              </div>
+
+              <div class="kompi-pill" data-pill>
+                <img src="assets/kompi-mark-128.webp" width="18" height="18" alt="">
+                <span class="kompi-pill__text" data-status>✓ done · 2.3s</span>
+                <span class="kompi-pill__mic" data-mic>mic on</span>
+              </div>
+
+              <div class="browser is-open" data-browser>
+                <div class="browser__bar">
+                  <span class="browser__lights"><i></i><i></i><i></i></span>
+                  <span class="browser__url"><span data-url>youtube.com</span></span>
+                </div>
+                <div class="browser__page is-loaded" data-page>
+                  <div class="browser__scroll" data-scroll>
+                    <div class="yt-head"><span class="yt-logo"></span><span class="yt-search"></span></div>
+                    <div class="yt-grid">
+                      <span class="yt-card"></span><span class="yt-card"></span><span class="yt-card"></span>
+                      <span class="yt-card"></span><span class="yt-card"></span><span class="yt-card"></span>
+                      <span class="yt-card"></span><span class="yt-card"></span><span class="yt-card"></span>
+                      <span class="yt-card"></span><span class="yt-card"></span><span class="yt-card"></span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="dock">
+                <span class="dock__app dock__app--finder"></span>
+                <span class="dock__app dock__app--notes"></span>
+                <span class="dock__app dock__app--firefox" data-target="firefox"><span class="dock__label">Firefox</span></span>
+                <span class="dock__app dock__app--mail"></span>
+                <span class="dock__app dock__app--term"></span>
+              </div>
+
+              <span class="cursor__trail"><i></i><i></i><i></i><i></i></span>
+              <div class="cursor" data-cursor>
+                <svg class="cursor__arrow" viewBox="0 0 24 24" width="22" height="22"><path d="M4 2.5 4 19.5 8.6 15.4 11.7 22 14.7 20.6 11.7 14.2 18 14.2Z"/></svg>
+                <span class="cursor__click"></span>
+              </div>
+            </div>
+          </div>
+
+          <figcaption class="demo__caption">
+            <span>Simulated demo of a real command. Spanish in, action out.</span>
+            <button class="demo__toggle" type="button" data-demo-toggle aria-pressed="false" hidden>pause demo</button>
+          </figcaption>
+          <ol class="demo__log status-list" aria-label="What Kompi showed">
+            <li>› listening</li>
+            <li lang="es">› “abre firefox y pon youtube”</li>
+            <li>› opening youtube in firefox</li>
+            <li class="is-ok">✓ done · 2.3s</li>
+          </ol>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Just talk -->
+    <section class="section talk" aria-labelledby="talk-title">
+      <div class="container">
+        <p class="eyebrow">› just talk</p>
+        <h2 id="talk-title" class="heading">No commands to memorize.</h2>
+        <p class="lede">Say it the way you’d say it to a person. Switch languages mid-thought, correct it halfway, or cut it off.</p>
+        <ul class="phrases" data-phrases data-reveal>
+          <li><span>› scroll down slowly</span></li>
+          <li><span>› a little slower</span></li>
+          <li class="phrase--stop"><span>■ stop</span></li>
+          <li lang="es"><span>› clic en el primer link</span></li>
+          <li class="phrase--fix"><span>↺ no, the one below</span></li>
+          <li><span>› save this in my notes</span></li>
+          <li lang="es"><span>› abre firefox y pon youtube</span></li>
+          <li><span>› put safari on the left</span></li>
+          <li lang="es"><span>› cambia a la pestaña de vuelos</span></li>
+          <li><span>› type hello here</span></li>
+          <li class="phrase--fix"><span>↺ no, the other one</span></li>
+          <li lang="es"><span>› cierra safari</span></li>
+          <li><span>› search for flights to tokyo</span></li>
+          <li lang="es" class="phrase--stop"><span>■ para</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- How it works -->
+    <section class="section how" id="how" aria-labelledby="how-title">
+      <div class="container">
+        <p class="eyebrow">› how it works</p>
+        <h2 id="how-title" class="heading">One shortcut. Then just talk.</h2>
+        <ol class="steps">
+          <li class="card step">
+            <span class="step__num">01</span>
+            <div class="keys" role="img" aria-label="Control, Option, O" data-reveal>
+              <kbd class="keycap"><span>⌃</span><small>control</small></kbd>
+              <kbd class="keycap"><span>⌥</span><small>option</small></kbd>
+              <kbd class="keycap"><span>O</span></kbd>
+            </div>
+            <h3>Press ⌃⌥O</h3>
+            <p>The mic turns on. Press it again to turn it off, or let it switch itself off after 30 seconds of quiet.</p>
+          </li>
+          <li class="card step">
+            <span class="step__num">02</span>
+            <p class="status-line step__line">› “open my downloads and make a folder called taxes”</p>
+            <h3>Say what you want</h3>
+            <p>Plain English or Spanish. Chain a few things together. If it isn’t sure what you mean, it asks instead of guessing.</p>
+          </li>
+          <li class="card step">
+            <span class="step__num">03</span>
+            <p class="status-line step__line">› “no, the one below”<br>■ “stop”</p>
+            <h3>Watch it happen</h3>
+            <p>Kompi moves its own cursor so you can follow along, and your mouse stays yours. Correct it mid-task or say “stop” at any point.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Fast because it's local -->
+    <section class="section fast" aria-labelledby="fast-title">
+      <div class="container">
+        <p class="eyebrow">› fast because it’s local</p>
+        <h2 id="fast-title" class="heading">It doesn’t wait on a server to hear you.</h2>
+        <p class="lede">Speech recognition runs on your Mac. So does the model that decides what to do next. Kompi only calls a cloud model when a request needs real thinking, like summarizing a page or writing a paragraph.</p>
+
+        <div class="route" aria-label="How a request flows: your voice, on-device speech, on-device decision, action. A cloud model is used only for hard requests.">
+          <span class="route__node">your voice</span>
+          <span class="route__arrow" aria-hidden="true">→</span>
+          <span class="route__node route__node--local">speech · on device</span>
+          <span class="route__arrow" aria-hidden="true">→</span>
+          <span class="route__node route__node--local">decision · on device</span>
+          <span class="route__arrow" aria-hidden="true">→</span>
+          <span class="route__node">action on screen</span>
+          <span class="route__branch">↳ cloud model, only when a request needs reasoning</span>
+        </div>
+
+        <ul class="stats">
+          <li class="card stat">
+            <p class="stat__figure">~0.5<span>s</span></p>
+            <p class="stat__label">from the end of your sentence to the first action</p>
+            <p class="stat__tag">measured on an M1 Mac</p>
+          </li>
+          <li class="card stat">
+            <p class="stat__figure">~2<span>s</span></p>
+            <p class="stat__label">for “open youtube in firefox”, start to finish</p>
+            <p class="stat__tag">measured on an M1 Mac</p>
+          </li>
+          <li class="card stat">
+            <p class="stat__figure">&lt;1<span>ms</span></p>
+            <p class="stat__label">from hearing “stop” to every action halted. Nothing runs after it.</p>
+            <p class="stat__tag">measured on an M1 Mac</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Control and privacy -->
+    <section class="section control" id="privacy" aria-labelledby="control-title">
+      <div class="container">
+        <p class="eyebrow">› you’re in control</p>
+        <h2 id="control-title" class="heading">Quick, never reckless.</h2>
+        <p class="lede">A helper that clicks for you has to be easy to stop and careful with what matters. These rules aren’t settings. They’re how Kompi works.</p>
+        <ul class="controls">
+          <li class="card control-card">
+            <p class="status-line">■ stopped · 0 actions after</p>
+            <h3>Stop anytime</h3>
+            <p>Say “stop” or press <kbd>⌃⌥P</kbd>. Kompi halts mid-move, and nothing it planned runs afterwards.</p>
+          </li>
+          <li class="card control-card">
+            <p class="status-line">? send this email to marta · <span class="ok">yes</span> / no</p>
+            <h3>Asks before it sends or deletes</h3>
+            <p>Anything that sends, deletes or shares waits for your yes. Click, or just say “go ahead” or “no lo hagas”. It never types into password fields.</p>
+          </li>
+          <li class="card control-card">
+            <p class="status-line"><span class="ok">✓</span> verified · note saved</p>
+            <h3>Checks its own work</h3>
+            <p>After each step Kompi looks again to confirm the change actually happened. If it didn’t, you hear that, not “done”.</p>
+          </li>
+          <li class="card control-card">
+            <p class="status-line">? look at this window for this task · allow / don’t allow</p>
+            <h3>Your screen stays yours</h3>
+            <p>Nothing on your screen leaves your Mac unless a task needs it and you allow it, for that task only. The on-device model never sees screenshots.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Use cases -->
+    <section class="section uses" aria-labelledby="uses-title">
+      <div class="container">
+        <p class="eyebrow">› what you can do with it</p>
+        <h2 id="uses-title" class="heading">Works in the apps you already use.</h2>
+        <p class="lede">No plugins or integrations. Kompi uses the Mac’s own accessibility layer, so it can drive almost any app.</p>
+        <ul class="uses__grid">
+          <li class="card use">
+            <h3>Browse hands-free</h3>
+            <p>Open sites, follow links, scroll and go back while your hands are busy with something else.</p>
+            <p class="status-line">› click the first result</p>
+          </li>
+          <li class="card use">
+            <h3>Fill in forms</h3>
+            <p>Name the field and what goes in it. Kompi finds it, types it and checks it landed.</p>
+            <p class="status-line">› put my postcode in the zip field</p>
+          </li>
+          <li class="card use">
+            <h3>Write into any app</h3>
+            <p>Dictate into Notes, TextEdit, Mail or a browser tab, at the cursor where you left it.</p>
+            <p class="status-line" lang="es">› escribe hola aquí</p>
+          </li>
+          <li class="card use">
+            <h3>Jump between windows and tabs</h3>
+            <p>Find a tab or window by what’s in it, then snap apps side by side.</p>
+            <p class="status-line">› switch to the flights tab</p>
+          </li>
+          <li class="card use">
+            <h3>Get quick answers</h3>
+            <p>Ask about the page in front of you or a quick fact. Uses the cloud model, with your own key.</p>
+            <p class="status-line">› summarize this page</p>
+          </li>
+          <li class="card use">
+            <h3>Tidy files in Finder</h3>
+            <p>Create folders, rename and move files. It never overwrites a file and asks before moving one.</p>
+            <p class="status-line">› move this file to documents</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Founder note -->
+    <section class="section note" aria-labelledby="note-title">
+      <div class="container container--narrow">
+        <figure class="card note__card">
+          <p class="placeholder-badge">placeholder text · founder to replace</p>
+          <h2 id="note-title" class="eyebrow">› why kompi</h2>
+          <blockquote>
+            <p>A mouse feels instant because nothing stands between you and the screen. Talking should feel the same: say it, see it happen, change your mind halfway. That’s the whole idea behind Kompi.</p>
+          </blockquote>
+          <figcaption>Founder, Kompi Labs</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section faq" id="faq" aria-labelledby="faq-title">
+      <div class="container container--narrow">
+        <p class="eyebrow">› faq</p>
+        <h2 id="faq-title" class="heading">Fair questions.</h2>
+        <div class="faq__list">
+          <details>
+            <summary>Does Kompi send my screen or my voice anywhere?</summary>
+            <p>Your voice is turned into text on your Mac, and everyday commands are decided on your Mac too. A screenshot leaves your Mac only when a task needs to see something (“click the blue button”) and you allow it, for that task. Text from apps like Mail or Notes goes to the cloud model only after you say yes.</p>
+          </details>
+          <details>
+            <summary>Which Macs does it run on?</summary>
+            <p>macOS 14 Sonoma or later. Apple silicon (M1 or newer) is recommended, and every number on this page was measured on an M1. The on-device models take a few gigabytes of disk.</p>
+          </details>
+          <details>
+            <summary>Does it work offline?</summary>
+            <p>Yes for everyday commands: opening and switching apps, windows and tabs, typing, notes, files and system controls. Questions, summaries and writing need the cloud model, so they need a connection.</p>
+          </details>
+          <details>
+            <summary>Which languages does it understand?</summary>
+            <p>English and Spanish, and you can mix them in the same sentence. More languages will follow.</p>
+          </details>
+          <details>
+            <summary>Do I need a cloud account?</summary>
+            <p>No. Simple tasks run locally with no account and no key. During early access, cloud reasoning is optional and uses your own OpenAI API key, stored in the macOS Keychain.</p>
+          </details>
+          <details>
+            <summary>When is Windows coming?</summary>
+            <p>Windows and Linux are planned after the Mac version is solid. There’s no date yet. Join the waitlist and you’ll hear first.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="section final" aria-labelledby="final-title">
+      <div class="container container--narrow final__inner">
+        <img class="final__art" src="assets/kompi-header-1600.webp" srcset="assets/kompi-header-800.webp 800w, assets/kompi-header-1600.webp 1600w" sizes="(min-width: 860px) 820px, 100vw" width="1600" height="533" loading="lazy" decoding="async" alt="The Kompi wordmark in chrome italic letters over green and blue aurora waves.">
+        <h2 id="final-title" class="heading">Your Mac is listening. Almost.</h2>
+        <p class="lede">Early access is opening in small batches. Leave your email and we’ll let you know when it’s your turn.</p>
+        <form class="waitlist waitlist--center" action="/api/waitlist" method="post" data-waitlist>
+          <label class="visually-hidden" for="email-final">Email address</label>
+          <input id="email-final" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+          <input type="hidden" name="source" value="footer">
+          <button class="button" type="submit">Get early access</button>
+          <p class="waitlist__status" role="status" aria-live="polite"></p>
+        </form>
+        <p class="hero__fine">Only early access news. No spam, unsubscribe anytime.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <p>© 2026 Kompi Labs</p>
+      <nav aria-label="Footer">
+        <a href="#privacy">Privacy</a>
+        <!-- Placeholder: replace with the real contact address before launch. -->
+        <a href="mailto:hello@example.com">Contact</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

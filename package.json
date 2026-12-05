@@ -1,0 +1,15 @@
+{
+  "name": "kompi-web",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "serve": "python3 -m http.server 4174 --bind 127.0.0.1 --directory site",
+    "assets": "python3 scripts/build-assets.py",
+    "test": "playwright test"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.0",
+    "@playwright/test": "1.63.0"
+  }
+}
