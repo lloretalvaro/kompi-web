@@ -28,8 +28,7 @@ def neon_mark() -> None:
     colour = np.clip(rgb * 255 / np.maximum(luma, 1)[..., None], 0, 255)
     rgba = np.dstack([colour, alpha * 255]).astype(np.uint8)
     mark = Image.fromarray(rgba, "RGBA")
-    for size in (128, 256):
-        mark.resize((size, size), Image.LANCZOS).save(OUT / f"kompi-mark-{size}.webp", quality=88, method=6)
+    mark.resize((128, 128), Image.LANCZOS).save(OUT / "kompi-mark-128.webp", quality=88, method=6)
 
 
 def header() -> None:
