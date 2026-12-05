@@ -10,3 +10,5 @@ Static landing page for Kompi (macOS voice control by Kompi Labs). See README.md
 - Status-line text is lowercase monospace, like the app's overlay.
 - Respect reduced motion and keep the hero demo readable at 375 px.
 - Run `npm test` (desktop and mobile, includes axe) before pushing to `main`.
+- Pushing to `main` deploys https://kompilabs.com automatically through GitHub Actions and
+  Coolify. Never deploy manually or restart production yourself; check the Actions run instead.

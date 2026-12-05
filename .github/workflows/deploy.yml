@@ -1,0 +1,94 @@
+name: Deploy production
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: kompi-web-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version-file: '.node-version'
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: python3 -m unittest discover -s tests -p 'test_*.py'
+      - run: npx playwright install --with-deps chromium
+      - name: Build and test the production container
+        run: |
+          docker build --build-arg SOURCE_COMMIT="$GITHUB_SHA" -t kompi-web:verify .
+          docker run -d --name kompi-web-verify -p 127.0.0.1:4174:8080 kompi-web:verify
+          python3 - <<'PYTHON'
+          import json, os, time, urllib.request
+          for attempt in range(30):
+              try:
+                  with urllib.request.urlopen('http://127.0.0.1:4174/version.json', timeout=2) as response:
+                      assert json.load(response)['commit'] == os.environ['GITHUB_SHA']
+                  break
+              except OSError:
+                  time.sleep(1)
+          else:
+              raise SystemExit('Production container did not become ready')
+          PYTHON
+          npm test
+        env:
+          TEST_BASE_URL: http://127.0.0.1:4174
+      - name: Check management ports from the public internet
+        run: |
+          python3 - <<'PY'
+          from concurrent.futures import ThreadPoolExecutor
+          import socket
+          host = 'kompilabs.com'
+          def reachable(port):
+              try:
+                  with socket.create_connection((host, port), timeout=3):
+                      return port
+              except OSError:
+                  return None
+          with ThreadPoolExecutor(max_workers=9) as pool:
+              exposed = [port for port in pool.map(reachable, [22, 8000, 6001, 6002, 8080, 6769, 2375, 5432, 6379]) if port]
+          if exposed:
+              raise SystemExit(f'Unexpected public administration ports: {exposed}')
+          print('Administration, database and development ports are closed publicly')
+          PY
+      - name: Join private deployment network
+        uses: tailscale/github-action@064b10558093f38325e838ddea35486bdc6b1d5c # v4
+        with:
+          oauth-client-id: ${{ vars.TS_CLIENT_ID }}
+          audience: ${{ vars.TS_AUDIENCE }}
+          tags: tag:github-ci-kompi
+          version: '1.104.5'
+      - name: Deploy and verify the exact revision
+        run: python3 scripts/deploy.py
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          COOLIFY_BASE_URL: ${{ vars.COOLIFY_BASE_URL }}
+          COOLIFY_APPLICATION_UUID: ${{ vars.COOLIFY_APPLICATION_UUID }}
+          PRODUCTION_URL: https://kompilabs.com
+          COOLIFY_TOKEN: ${{ secrets.COOLIFY_TOKEN }}
+          COOLIFY_WEBHOOK_SECRET: ${{ secrets.COOLIFY_WEBHOOK_SECRET }}
+      - name: Verify the deployed website in a browser
+        run: npm test
+        env:
+          TEST_BASE_URL: https://kompilabs.com
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        if: failure()
+        with:
+          name: browser-test-results
+          path: test-results/
+          retention-days: 7
